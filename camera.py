@@ -12,10 +12,14 @@ class Camera:
         return self
 
     def __exit__(self, exc_type, exc_val, exc_tb):
+        if self._cap == None:
+            return False
         self._cap.release()
         return False
 
     def getFrame(self):
+        if self._cap == None:
+            raise RuntimeError("Tried to read frame from uninitialized camera");
         ret, frame = self._cap.read()
         if not ret:
             raise RuntimeError("Failed to acquire frame")
