@@ -1,4 +1,5 @@
 import cv2
+from cv2.typing import MatLike
 
 class Camera:
     def __init__(self, source=0) -> None:
@@ -17,7 +18,11 @@ class Camera:
         self._cap.release()
         return False
 
-    def getFrame(self):
+    def get_frame(self) -> MatLike | None:
+        """Tries to capture a frame from active OpenCV video capture.
+        Returns:
+            Returns current frame image data or None if the capture didn't succeed.
+        """
         if self._cap == None:
             raise RuntimeError("Tried to read frame from uninitialized camera");
         ret, frame = self._cap.read()
