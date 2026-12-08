@@ -50,7 +50,7 @@ def draw(
     cv2.polylines(img, points.astype(int), True, color, size)
     if draw_text and data:
         for s, p in zip(data, points):
-            cv2.putText(
+            _ = cv2.putText(
                 img,
                 s,
                 p[0].astype(int),
