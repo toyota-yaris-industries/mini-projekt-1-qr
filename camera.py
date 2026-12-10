@@ -2,11 +2,13 @@ import cv2
 from cv2.typing import MatLike
 
 class Camera:
-    def __init__(self, source=0) -> None:
+    def __init__(self, source: int | str | None =0) -> None:
         self.source = source
         self._cap = None
 
     def __enter__(self):
+        if self.source is None:
+            raise RuntimeError(f"Failed to open camera source {self.source}")
         self._cap = cv2.VideoCapture(self.source)
         if not self._cap.isOpened():
             raise RuntimeError(f"Failed to open camera source {self.source}")
